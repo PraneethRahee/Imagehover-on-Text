@@ -4,6 +4,45 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import CustomEase from 'gsap/CustomEase';
 
+// Create placeholder images using base64 data URLs
+const createPlaceholderImage = (text, color) => {
+  const canvas = typeof window !== 'undefined' ? document.createElement('canvas') : null;
+  if (!canvas) return '';
+  
+  canvas.width = 600;
+  canvas.height = 400;
+  const ctx = canvas.getContext('2d');
+  
+  // Fill background
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Add text
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 32px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+  
+  return canvas.toDataURL('image/jpeg', 0.8);
+};
+
+// Client data with colors
+const clients = [
+  { name: 'Native Instruments', color: '#4a5568' },
+  { name: 'Oura', color: '#2d3748' },
+  { name: 'HenderSchema', color: '#1a202c' },
+  { name: 'B&O Play', color: '#2b6cb0' },
+  { name: 'Nothing', color: '#1a365d' },
+  { name: 'Gentle Monster', color: '#2d3748' },
+  { name: 'Officing Paneria', color: '#4a5568' },
+  { name: 'Polestar', color: '#2c5282' },
+  { name: 'Fragment Design', color: '#1a365d' },
+  { name: 'Superfracture', color: '#2d3748' },
+  { name: 'Bang & Olufsen', color: '#1a365d' },
+  { name: 'Sonos', color: '#2b6cb0' }
+];
+
 export default function Home() {
   useEffect(() => {
 
@@ -38,8 +77,7 @@ export default function Home() {
 
         const clientImg = document.createElement("img");
 
-        // clientImg.src = createPlaceholderImage(clients[index].name, clients[index].color);
-        clientImg.src=`img${index+1}.svg`
+        clientImg.src = createPlaceholderImage(clients[index].name, clients[index].color);
         
         gsap.set(clientImg, { scale: 1.25, opacity: 0 });
 
